@@ -1,7 +1,7 @@
 from pathlib import Path
 from django.urls import reverse_lazy
 
-from .conf import BLOG_DEBUG, BLOG_SECRET_KEY
+from .conf import BLOG_DEBUG, BLOG_REDIS_URL, BLOG_SECRET_KEY
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -22,6 +22,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "rest_framework",
+    "rest_framework_simplejwt",
     "apps.auths",
     "apps.blog",
 ]
@@ -201,3 +202,45 @@ UNFOLD = {
 
     "DASHBOARD_CALLBACK": "apps.blog.callbacks.dashboard_callback",
 }
+from datetime import timedelta
+
+
+ACCESS_TOKEN_LIFETIME = timedelta(minutes=15)
+REFRESH_TOKEN_LIFETIME = timedelta(days=1)
+
+POSTS_PAGE_SIZE = 10
+
+CATEGORIES_CACHE_KEY = "categories"
+TAGS_CACHE_KEY = "tags"
+CACHE_TTL_SECONDS = 10 * 60
+
+ACCESS_TOKEN_HEADER = "X-Access-Token"
+REFRESH_TOKEN_HEADER = "X-Refresh-Token"
+
+REST_FRAMEWORK = {
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "rest_framework_simplejwt.authentication.JWTAuthentication",
+    ],
+    "DEFAULT_PERMISSION_CLASSES": [
+        "rest_framework.permissions.IsAuthenticated",
+    ],
+}
+
+SIMPLE_JWT = {
+    "ACCESS_TOKEN_LIFETIME": ACCESS_TOKEN_LIFETIME,
+    "REFRESH_TOKEN_LIFETIME": REFRESH_TOKEN_LIFETIME,
+    "AUTH_HEADER_TYPES": ("Bearer",),
+}
+
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.redis.RedisCache",
+        "LOCATION": BLOG_REDIS_URL,
+    }
+}
+
+CELERY_BROKER_URL = BLOG_REDIS_URL
+
+if DEBUG:
+    EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+    DEFAULT_FROM_EMAIL = "noreply@blog.local"
