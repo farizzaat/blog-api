@@ -1,0 +1,13 @@
+$kind: http-request
+name: http://127.0.0.1:8000/api/auths/v1/token/refresh
+description: ""
+url: http://127.0.0.1:8000/api/auths/v1/token/refresh
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"refresh\": \"{{json_web_token_0l93}}\"\r
+
+    }"
+order: 3000

@@ -1,0 +1,15 @@
+$kind: http-request
+url: http://127.0.0.1:8000/api/auths/v1/users/login
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"email\": \"check1@example.com\",\r
+
+    \  \"password\": \"Password123!\"\r
+
+    }"
+auth:
+  type: bearer
+order: 1000

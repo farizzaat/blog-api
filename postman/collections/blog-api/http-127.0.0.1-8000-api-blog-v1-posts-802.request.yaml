@@ -1,0 +1,17 @@
+$kind: http-request
+name: http://127.0.0.1:8000/api/blog/v1/posts/802
+description: ""
+url: http://127.0.0.1:8000/api/blog/v1/posts/802
+method: GET
+body:
+  type: json
+  content: "{\r
+
+    \  \"title\": \"Updated Post Title\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0c7g}}"
+order: 8000

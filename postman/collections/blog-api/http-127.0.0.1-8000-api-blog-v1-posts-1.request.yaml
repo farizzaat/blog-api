@@ -1,0 +1,25 @@
+$kind: http-request
+name: http://127.0.0.1:8000/api/blog/v1/posts
+description: ""
+url: http://127.0.0.1:8000/api/blog/v1/posts
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"title\": \"Test Post from Postman\",\r
+
+    \  \"body\": \"Checking post creation endpoint\",\r
+
+    \  \"category\": 42,\r
+
+    \  \"tags\": [],\r
+
+    \  \"status\": \"published\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_09b3}}"
+order: 7000

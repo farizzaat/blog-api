@@ -1,0 +1,19 @@
+$kind: http-request
+name: http://127.0.0.1:8000/api/auths/v1/users/me
+description: ""
+url: http://127.0.0.1:8000/api/auths/v1/users/me
+method: PATCH
+body:
+  type: json
+  content: "{\r
+
+    \  \"first_name\": \"UpdatedName\",\r
+
+    \  \"email\": \"other@example.com\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_1208}}"
+order: 2000

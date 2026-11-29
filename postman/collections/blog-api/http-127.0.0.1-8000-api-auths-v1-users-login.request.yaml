@@ -1,0 +1,15 @@
+$kind: http-request
+name: http://127.0.0.1:8000/api/auths/v1/users/login
+description: ""
+url: http://127.0.0.1:8000/api/auths/v1/users/login
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"email\": \"farkhat2006@mail.ru\",\r
+
+    \  \"password\": \"2006\"\r
+
+    }"
+order: 9000

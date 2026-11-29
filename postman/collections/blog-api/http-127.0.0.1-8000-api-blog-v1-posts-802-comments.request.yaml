@@ -1,0 +1,17 @@
+$kind: http-request
+name: http://127.0.0.1:8000/api/blog/v1/posts/802/comments
+description: ""
+url: http://127.0.0.1:8000/api/blog/v1/posts/802/comments
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"body\": \"Тестовый комментарий для проверки Celery\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_00ax}}"
+order: 10000

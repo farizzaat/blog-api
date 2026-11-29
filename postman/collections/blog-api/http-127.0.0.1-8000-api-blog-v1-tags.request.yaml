@@ -1,0 +1,6 @@
+$kind: http-request
+name: http://127.0.0.1:8000/api/blog/v1/tags
+description: ""
+url: http://127.0.0.1:8000/api/blog/v1/tags
+method: GET
+order: 5000
