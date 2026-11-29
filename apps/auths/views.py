@@ -2,8 +2,8 @@ from rest_framework import status, viewsets
 from rest_framework.decorators import action
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
-from rest_framework_simplejwt.exceptions import TokenError
 from rest_framework_simplejwt.tokens import RefreshToken
+from rest_framework_simplejwt.views import TokenRefreshView
 
 from settings.base import ACCESS_TOKEN_HEADER, REFRESH_TOKEN_HEADER
 
@@ -11,7 +11,6 @@ from .serializers import (
     LoginSerializer,
     ProfileUpdateSerializer,
     RegisterSerializer,
-    TokenRefreshInputSerializer,
     UserSerializer,
 )
 
@@ -57,23 +56,11 @@ class UserViewSet(viewsets.ViewSet):
         return Response(UserSerializer(request.user).data, status=status.HTTP_200_OK)
 
 
-class TokenRefreshViewSet(viewsets.ViewSet):
-    permission_classes = [AllowAny]
-
-    def create(self, request):
-        serializer = TokenRefreshInputSerializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
-        try:
-            refresh = RefreshToken(serializer.validated_data["refresh"])
-            new_access = str(refresh.access_token)
-        except TokenError:
-            return Response(
-                {"detail": "Token is invalid or expired"},
-                status=status.HTTP_401_UNAUTHORIZED,
-            )
-
-        return Response(
-            {},
-            status=status.HTTP_200_OK,
-            headers={ACCESS_TOKEN_HEADER: new_access},
-        )
+class HeaderTokenRefreshView(TokenRefreshView):
+    def post(self, request, *args, **kwargs):
+        response = super().post(request, *args, **kwargs)
+        if response.status_code == status.HTTP_200_OK and "access" in response.data:
+            access_token = response.data.pop("access")
+            response.data.pop("refresh", None)
+            response[ACCESS_TOKEN_HEADER] = access_token
+        return response

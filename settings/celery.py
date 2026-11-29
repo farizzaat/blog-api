@@ -4,8 +4,10 @@ from celery import Celery
 
 from .conf import BLOG_ENV_ID
 
-settings_module = "settings.base" if BLOG_ENV_ID == "local" else f"settings.{BLOG_ENV_ID}"
-os.environ.setdefault("DJANGO_SETTINGS_MODULE", settings_module)
+os.environ.setdefault(
+    "DJANGO_SETTINGS_MODULE",
+    f"settings.env.{BLOG_ENV_ID}",
+)
 
 app = Celery("blog_api")
 app.config_from_object("django.conf:settings", namespace="CELERY")
